@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <!-- LINK TO JS !-->
+    <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <title>Appointment Booking Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .form-box, .result-box {
+            border: 1px solid black;
+            padding: 20px;
+            width: 350px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Appointment Booking Form</h3>
+
+<div class="container">
+
+    <!-- FORM -->
+    <div class="form-box">
+        <h2>Appointment Booking Form</h2>
+
+        <form onsubmit="return printSummary()">
+
+            <label for="fullname">Patient Name:</label><br>
+            <input type="text" id="fullname" required><br><br>
+
+            <label for="idnum">ID #:</label><br>
+            <input type="text" id="idnum" required><br><br>
+
+            <label for="service">Service:</label><br>
+            <select id="service">
+                <option value="Dental Check-up">Dental Check-up (PHP 850)</option>
+                <option value="Eye Check-up">Eye Check-up (PHP 900)</option>
+                <option value="Physical Exam">Physical Exam (PHP 800)</option>
+            </select><br><br>
+
+            <label for="sessions">Sessions (Max of 3):</label><br>
+            <input type="number" id="sessions" min="1" max="3" required><br><br>
+
+            <label for="custType">Customer Type:</label><br>
+            <select id="custType">
+                <option value="Regular">Regular</option>
+                <option value="PWD/Senior">PWD/Senior</option>
+            </select><br><br>
+
+            <input type="submit" value="Book Appointment">
+
+        </form>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="result-box" id="output">
+        <h2>APPOINTMENT SUMMARY</h2>
+        <p>Fill out the form and click "Book Appointment"</p>
+    </div>
+
+</div>
+
+</body>
+</html>
